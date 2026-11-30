@@ -36,6 +36,7 @@
     toeflMin: '',
     strOnly: '',
     sort: 'kuota_desc',
+    viewMode: 'card',
     page: 1
   };
 
@@ -131,6 +132,69 @@
     if (updateHash && window.location.hash !== '#' + tabName) {
       history.replaceState(null, '', '#' + tabName);
     }
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let revealObserver = null;
+
+  function initParallax() {
+    const progress = el('scrollProgress');
+    const masthead = el('masthead');
+    const mastheadBg = el('mastheadBg');
+    const mastheadInner = el('mastheadInner');
+    const stickyFilter = el('stickyFilter');
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY || 0;
+      const mh = masthead ? (masthead.offsetHeight || 220) : 220;
+
+      if (stickyFilter) {
+        stickyFilter.classList.toggle('pinned', y >= mh - 10);
+      }
+
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / maxScroll)).toFixed(4) + ')';
+
+      if (prefersReducedMotion || !masthead) return;
+      if (y <= mh + 120) {
+        const bgShift = Math.round(y * 0.38);
+        const fgShift = Math.round(y * 0.12);
+        const fade = Math.max(0.25, 1 - (y / (mh * 1.15)));
+        mastheadBg.style.transform = 'translate3d(0,' + bgShift + 'px,0)';
+        mastheadInner.style.transform = 'translate3d(0,' + fgShift + 'px,0)';
+        mastheadInner.style.opacity = fade.toFixed(3);
+      }
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
+  function observeCardReveals() {
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') return;
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('reveal-pending');
+          entry.target.classList.add('reveal-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -24px 0px', threshold: 0.05 });
+
+    el('cardsGrid').querySelectorAll('.card').forEach((card, i) => {
+      card.style.transitionDelay = Math.min(i % 2, 1) * 55 + 'ms';
+      card.classList.add('reveal-pending');
+      revealObserver.observe(card);
+    });
   }
 
   function initMobileMenu() {
@@ -275,7 +339,7 @@
       const active = state.instansi === name ? ' active' : '';
       const extras = [];
       if (c.toefl > 0) extras.push('<span class="ins-meta-toefl">' + c.toefl + ' TOEFL</span>');
-      if (c.str > 0) extras.push('<span>' + c.str + ' STR</span>');
+      if (c.str > 0) extras.push('<span class="ins-meta-str">' + c.str + ' STR</span>');
       const extraLine = extras.length ? '<span class="ins-meta">' + extras.join(' · ') + '</span>' : '';
       return (
         '<button type="button" class="ins-card' + active + '" data-instansi="' + escapeHtml(name) + '">' +
@@ -379,7 +443,7 @@
             '<span class="toefl-row-name">' + escapeHtml(shortInstansi(name)) + '</span>' +
             '<span class="toefl-row-num">' + info.formasi + ' formasi (' + FMT_ID.format(info.kuota) + ' kuota)</span>' +
           '</div>' +
-          '<div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill-str" style="width:' + pct + '%"></div></div>' +
           '<p class="toefl-row-rule">' + escapeHtml(sampleJabs + more + toeflTag) + '</p>' +
         '</button>'
       );
@@ -416,6 +480,11 @@
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-pressed', String(isActive));
     });
+
+    const advCount = [state.pengadaan, state.jurusan, state.jenjang, state.jenis, state.toeflMin, state.strOnly].filter(Boolean).length;
+    const badge = el('advBadge');
+    badge.textContent = String(advCount);
+    badge.hidden = advCount === 0;
   }
 
   function renderActiveChips() {
@@ -435,10 +504,13 @@
     }
 
     const box = el('activeFilters');
+    const foot = el('filterFoot');
     if (!chips.length) {
-      box.textContent = 'Menampilkan seluruh data formasi tanpa filter.';
+      box.textContent = '';
+      foot.hidden = true;
       return;
     }
+    foot.hidden = false;
 
     box.innerHTML = chips.map((c) => (
       '<span class="filter-chip">' +
@@ -507,6 +579,9 @@
     if (!total) {
       el('resultsMeta').textContent = '0 formasi ditemukan';
       el('cardsGrid').innerHTML = '';
+      el('tableBody').innerHTML = '';
+      el('cardsGrid').hidden = true;
+      el('tableView').hidden = true;
       el('pagination').hidden = true;
       el('stateEmpty').hidden = false;
       return;
@@ -517,6 +592,37 @@
     el('resultsMeta').textContent =
       FMT_ID.format(total) + ' formasi ditemukan (' + FMT_ID.format(totalKuota) + ' total kebutuhan). Menampilkan ' +
       FMT_ID.format(start + 1) + '-' + FMT_ID.format(endIdx) + '.';
+
+    const isTable = state.viewMode === 'table';
+    el('cardsGrid').hidden = isTable;
+    el('tableView').hidden = !isTable;
+
+    if (isTable) {
+      el('tableBody').innerHTML = slice.map((r) => {
+        const toeflTag = r.hasToefl ? '<span class="tag tag-toefl">' + escapeHtml(toeflBadgeLabel(r)) + '</span> ' : '';
+        const strTag = r.isStr ? '<span class="tag tag-str">Wajib STR</span> ' : '';
+        return (
+          '<tr>' +
+            '<td><div class="tbl-jab">' + escapeHtml(r.jabatan) + '</div><div class="tbl-loc">' + escapeHtml(r.lokasi) + '</div></td>' +
+            '<td>' + escapeHtml(shortInstansi(r.instansi)) + '</td>' +
+            '<td class="tbl-num">' + FMT_ID.format(r.kebutuhan) + '</td>' +
+            '<td><span class="tag tag-pengadaan">' + escapeHtml(r.pengadaan) + '</span> ' + toeflTag + strTag + '<span class="tag">' + escapeHtml(r.jenis) + '</span></td>' +
+            '<td class="tbl-gaji">' + escapeHtml(formatGaji(r.gajiMin, r.gajiMax)) + '</td>' +
+            '<td><button type="button" class="btn btn-secondary btn-sm" data-open-detail="' + r.idx + '">Rincian</button></td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      el('tableBody').querySelectorAll('button[data-open-detail]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rec = records[Number(btn.dataset.openDetail)];
+          if (rec) openDetailModal(rec, btn);
+        });
+      });
+
+      renderPagination(totalPages);
+      return;
+    }
 
     el('cardsGrid').innerHTML = slice.map((r) => {
       const toeflTag = r.hasToefl
@@ -550,13 +656,19 @@
             jjTags +
           '</div>' +
           '<div class="card-metrics">' +
-            '<div class="metric metric-gaji"><small>Estimasi gaji per bulan</small><span>' + escapeHtml(formatGaji(r.gajiMin, r.gajiMax)) + '</span></div>' +
-            '<div class="metric"><small>Usia</small><span>' + escapeHtml(r.usia || '-') + '</span></div>' +
+            '<span class="metric metric-gaji">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>' +
+              escapeHtml(formatGaji(r.gajiMin, r.gajiMax)) +
+            '</span>' +
+            '<span class="metric">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+              'Usia ' + escapeHtml(r.usia || '-') +
+            '</span>' +
           '</div>' +
           '<div class="card-jurusan">' + jurShown + jurExtra + '</div>' +
           '<div class="card-foot">' +
             '<span class="card-syarat-hint">' + r.persyaratan.length + ' syarat administrasi</span>' +
-            '<button type="button" class="btn btn-secondary" data-open-detail="' + r.idx + '">Lihat detail</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-open-detail="' + r.idx + '">Lihat rincian</button>' +
           '</div>' +
         '</article>'
       );
@@ -569,6 +681,7 @@
       });
     });
 
+    observeCardReveals();
     renderPagination(totalPages);
   }
 
@@ -612,11 +725,24 @@
     const tags = [
       '<span class="tag tag-pengadaan">' + escapeHtml(rec.pengadaan) + '</span>',
       '<span class="tag">' + escapeHtml(rec.jenis) + '</span>',
-      rec.kode ? '<span class="tag tag-kode">Kode: ' + escapeHtml(rec.kode) + '</span>' : '',
+      rec.kode ? '<button type="button" class="modal-copy-kode" id="btnCopyKode" data-kode="' + escapeHtml(rec.kode) + '" title="Salin kode jabatan">Kode: ' + escapeHtml(rec.kode) + '</button>' : '',
       rec.hasToefl ? '<span class="tag tag-toefl">' + escapeHtml(toeflBadgeLabel(rec)) + '</span>' : '',
       rec.isStr ? '<span class="tag tag-str">Wajib STR</span>' : ''
     ].join('');
     el('modalTags').innerHTML = tags;
+
+    const copyBtn = el('btnCopyKode');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const kode = copyBtn.dataset.kode;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(kode).then(() => {
+            copyBtn.textContent = 'Tersalin: ' + kode;
+            setTimeout(() => { copyBtn.textContent = 'Kode: ' + kode; }, 1600);
+          });
+        }
+      });
+    }
 
     const jurButtons = rec.jurusan.map((j) =>
       '<button type="button" class="modal-jur-btn" data-pick-jurusan="' + escapeHtml(j) + '">' + escapeHtml(j) + '</button>'
@@ -624,8 +750,10 @@
 
     const syaratRows = rec.persyaratan.map((p, i) => {
       const isToefl = /toefl/i.test(p.teks);
+      const isStrItem = p.status === 'WAJIB STR';
+      const itemCls = isToefl ? ' syarat-item-toefl' : (isStrItem ? ' syarat-item-str' : '');
       return (
-        '<li class="syarat-item' + (isToefl ? ' syarat-item-toefl' : '') + '">' +
+        '<li class="syarat-item' + itemCls + '">' +
           '<span class="syarat-no">' + (i + 1) + '</span>' +
           '<div>' +
             (p.status ? '<span class="syarat-status">' + escapeHtml(p.status) + (isToefl ? ' (KRITERIA TOEFL)' : '') + '</span>' : '') +
@@ -750,12 +878,31 @@
     };
 
     el('q').addEventListener('input', (e) => onTextInput('q', e.target.value));
-    el('fJurusan').addEventListener('input', (e) => onTextInput('jurusan', e.target.value));
-    el('fPengadaan').addEventListener('change', (e) => { state.pengadaan = e.target.value; state.page = 1; applyFilters(); });
-    el('fInstansi').addEventListener('change', (e) => { state.instansi = e.target.value; state.page = 1; applyFilters(); });
-    el('fJenjang').addEventListener('change', (e) => { state.jenjang = e.target.value; state.page = 1; applyFilters(); });
-    el('fJenis').addEventListener('change', (e) => { state.jenis = e.target.value; state.page = 1; applyFilters(); });
-    el('fStr').addEventListener('change', (e) => { state.strOnly = e.target.value; state.page = 1; applyFilters(); });
+    el('fJurusan').addEventListener('input', (e) => { onTextInput('jurusan', e.target.value); syncFormControls(); });
+    el('fPengadaan').addEventListener('change', (e) => { state.pengadaan = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
+    el('fInstansi').addEventListener('change', (e) => { state.instansi = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
+    el('fJenjang').addEventListener('change', (e) => { state.jenjang = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
+    el('fJenis').addEventListener('change', (e) => { state.jenis = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
+    el('fStr').addEventListener('change', (e) => { state.strOnly = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
+
+    const setView = (mode) => {
+      state.viewMode = mode;
+      const isCard = mode === 'card';
+      el('btnViewCard').classList.toggle('active', isCard);
+      el('btnViewCard').setAttribute('aria-pressed', String(isCard));
+      el('btnViewTable').classList.toggle('active', !isCard);
+      el('btnViewTable').setAttribute('aria-pressed', String(!isCard));
+      renderResults();
+    };
+    el('btnViewCard').addEventListener('click', () => setView('card'));
+    el('btnViewTable').addEventListener('click', () => setView('table'));
+
+    el('btnToggleAdv').addEventListener('click', () => {
+      const panel = el('advFilters');
+      const open = panel.hidden;
+      panel.hidden = !open;
+      el('btnToggleAdv').setAttribute('aria-expanded', String(open));
+    });
     el('fToeflMin').addEventListener('change', (e) => {
       state.toeflMin = e.target.value;
       if (state.toeflMin !== '') state.toeflMode = 'yes';
@@ -834,6 +981,7 @@
   function boot() {
     initTheme();
     initMobileMenu();
+    initParallax();
 
     if (!window.FORMASI_DATA || !Array.isArray(window.FORMASI_DATA.items)) {
       el('stateLoading').hidden = true;
