@@ -138,13 +138,74 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let revealObserver = null;
 
+  function initCursorGlow() {
+    if (prefersReducedMotion || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+    const glow = el('cursorGlow');
+    if (!glow) return;
+
+    let tx = -400, ty = -400, cx = -400, cy = -400;
+    let active = false;
+    let rafId = 0;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      glow.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!active) {
+        active = true;
+        cx = tx;
+        cy = ty;
+        glow.style.opacity = '1';
+      }
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      active = false;
+      glow.style.opacity = '0';
+    });
+  }
+
+  function animateNumber(node, target) {
+    if (prefersReducedMotion || !target) {
+      node.textContent = FMT_ID.format(target);
+      return;
+    }
+    const duration = 650;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      node.textContent = FMT_ID.format(Math.round(target * eased));
+      if (t < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  }
+
   function initParallax() {
     const progress = el('scrollProgress');
     const masthead = el('masthead');
     const mastheadBg = el('mastheadBg');
     const mastheadInner = el('mastheadInner');
     const stickyFilter = el('stickyFilter');
+    const backTop = el('btnBackTop');
     let ticking = false;
+
+    if (backTop) {
+      backTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+    }
 
     const update = () => {
       ticking = false;
@@ -153,6 +214,9 @@
 
       if (stickyFilter) {
         stickyFilter.classList.toggle('pinned', y >= mh - 10);
+      }
+      if (backTop) {
+        backTop.hidden = y < 480;
       }
 
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -308,11 +372,11 @@
   function renderMetaAndStats() {
     const m = data.meta;
     el('metaUpdated').textContent = m.updated;
-    el('statFormasi').textContent = FMT_ID.format(m.totalFormasi);
-    el('statKebutuhan').textContent = FMT_ID.format(m.totalKebutuhan);
-    el('statInstansi').textContent = FMT_ID.format(m.totalInstansi);
-    el('statToefl').textContent = FMT_ID.format(m.totalToefl);
-    el('statStr').textContent = FMT_ID.format(m.totalStr || 0);
+    animateNumber(el('statFormasi'), m.totalFormasi);
+    animateNumber(el('statKebutuhan'), m.totalKebutuhan);
+    animateNumber(el('statInstansi'), m.totalInstansi);
+    animateNumber(el('statToefl'), m.totalToefl);
+    animateNumber(el('statStr'), m.totalStr || 0);
 
     el('tabCntToefl').textContent = FMT_ID.format(m.totalToefl);
     el('tabCntStr').textContent = FMT_ID.format(m.totalStr || 0);
@@ -977,7 +1041,23 @@
       if (e.target === el('detailModal')) closeDetailModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDetailModal();
+      if (e.key === 'Escape') {
+        if (!el('detailModal').hidden) {
+          closeDetailModal();
+        } else if (document.activeElement === el('q')) {
+          el('q').blur();
+        }
+        return;
+      }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) && el('detailModal').hidden) {
+          e.preventDefault();
+          if (activeTab !== 'formasi') switchTab('formasi');
+          el('q').focus();
+          el('q').select();
+        }
+      }
     });
   }
 
@@ -1014,6 +1094,7 @@
     initTheme();
     initMobileMenu();
     initParallax();
+    initCursorGlow();
 
     if (window.FORMASI_DATA && Array.isArray(window.FORMASI_DATA.items)) {
       initApp();

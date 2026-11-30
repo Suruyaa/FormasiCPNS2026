@@ -136,6 +136,66 @@ h1, h2, h3, p {
   left: 16px;
 }
 
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 28, 28, 0.085) 0%, rgba(217, 155, 38, 0.045) 42%, transparent 72%);
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 260ms var(--ease);
+}
+
+html[data-theme="dark"] .cursor-glow {
+  background: radial-gradient(circle, rgba(224, 82, 82, 0.13) 0%, rgba(252, 213, 116, 0.05) 44%, transparent 72%);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+.back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 55;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sticky);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), opacity 200ms var(--ease);
+}
+
+.back-top[hidden] {
+  display: none;
+}
+
+.back-top:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
 .wrap {
   max-width: 1200px;
   margin: 0 auto;
@@ -513,6 +573,8 @@ html[data-theme="dark"] .masthead-bg {
   background: var(--bg);
   border: 1px solid var(--border);
   font-size: 12.5px;
+  box-shadow: var(--shadow-sm);
+  animation: gentleFloat 5.5s ease-in-out infinite;
 }
 
 .meta-label {
@@ -585,12 +647,37 @@ html[data-theme="dark"] .masthead-bg {
 .sf-search input {
   width: 100%;
   min-height: 40px;
-  padding: 6px 12px 6px 36px;
+  padding: 6px 36px 6px 36px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text);
   font-size: 14px;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sf-search input:focus + .search-kbd {
+  opacity: 0;
 }
 
 .sf-search input:focus {
@@ -860,6 +947,7 @@ html[data-theme="dark"] .adv-badge {
 }
 
 .card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -868,7 +956,7 @@ html[data-theme="dark"] .adv-badge {
   flex-direction: column;
   gap: 13px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 150ms var(--ease), box-shadow 180ms var(--ease), transform 320ms var(--ease), opacity 320ms var(--ease);
+  transition: border-color 150ms var(--ease), box-shadow 200ms var(--ease), transform 220ms var(--ease), opacity 320ms var(--ease);
 }
 
 .card.reveal-pending {
@@ -883,7 +971,8 @@ html[data-theme="dark"] .adv-badge {
 
 .card:hover {
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 14px 30px -16px rgba(155, 28, 28, 0.2), var(--shadow-card);
+  transform: translate3d(0, -3px, 0);
 }
 
 .card-top {
@@ -1131,6 +1220,8 @@ html[data-theme="dark"] .adv-badge {
 .toefl-row:hover {
   border-color: var(--accent);
   background: var(--surface-subtle);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: var(--shadow-card);
 }
 
 .toefl-row-top {
@@ -1231,6 +1322,8 @@ html[data-theme="dark"] .adv-badge {
 .ins-card:hover {
   border-color: var(--accent);
   background: var(--surface-subtle);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: var(--shadow-card);
 }
 
 .ins-card.active {
@@ -1684,6 +1777,14 @@ html[data-theme="dark"] .page-btn.active {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
+
+  .meta-card {
+    animation: none;
   }
 
   *, *::before, *::after {
