@@ -181,24 +181,44 @@ html[data-theme="dark"] .brand-mark {
   color: #0D1724;
 }
 
-.nav {
+.tab-nav {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.nav a {
-  padding: 10px 14px;
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
+  background: transparent;
   color: var(--text-secondary);
   font-weight: 500;
   font-size: 14px;
-  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
 }
 
-.nav a:hover {
+.tab-btn:hover {
   background: var(--surface-subtle);
   color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.tab-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
 }
 
 .topbar-actions {
@@ -306,19 +326,42 @@ html[data-theme="dark"] .icon-moon { display: none; }
   gap: 4px;
 }
 
-.mobile-nav a {
+.mobile-tab-btn {
+  width: 100%;
+  text-align: left;
   padding: 12px 14px;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
+  background: transparent;
   font-weight: 500;
   color: var(--text);
 }
 
-.mobile-nav a:hover {
+.mobile-tab-btn:hover {
   background: var(--surface-subtle);
 }
 
-.hero {
-  padding: 36px 0 24px;
+.mobile-tab-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.page-head {
+  padding: 28px 0 16px;
+}
+
+.tab-panel {
+  padding: 4px 0 48px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.results-block {
+  margin-top: 24px;
 }
 
 .hero-head {
@@ -329,8 +372,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
   margin-bottom: 24px;
 }
 
-.hero h1 {
-  font-size: clamp(26px, 3vw, 34px);
+.page-head h1 {
+  font-size: clamp(26px, 3vw, 32px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -376,10 +419,19 @@ html[data-theme="dark"] .icon-moon { display: none; }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 16px 20px;
+  padding: 14px 18px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  text-align: left;
+}
+
+.stat-btn {
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.stat-btn:hover {
+  border-color: var(--accent);
 }
 
 .stat-item-accent {
@@ -605,19 +657,58 @@ html[data-theme="dark"] .icon-moon { display: none; }
   scrollbar-width: thin;
 }
 
+.instansi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .ins-card {
-  flex: 0 0 auto;
-  min-width: 210px;
-  max-width: 240px;
+  width: 100%;
   text-align: left;
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 14px 16px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.summary-card-gap {
+  margin-top: 20px;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.data-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg);
 }
 
 .ins-card:hover {
@@ -1284,7 +1375,8 @@ html[data-theme="dark"] .page-btn.active {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .filter-grid {
+  .filter-grid,
+  .instansi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1295,8 +1387,12 @@ html[data-theme="dark"] .page-btn.active {
 }
 
 @media (max-width: 680px) {
-  .nav {
+  .tab-nav {
     display: none;
+  }
+
+  .instansi-grid {
+    grid-template-columns: 1fr;
   }
 
   .mobile-menu-btn {

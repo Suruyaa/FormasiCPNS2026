@@ -13,20 +13,28 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#hasil">Langsung ke daftar formasi</a>
+  <a class="skip-link" href="#mainContent">Langsung ke konten utama</a>
 
   <header class="topbar" id="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#atas">
+      <a class="brand" href="#formasi" id="brandHome">
         <span class="brand-mark" aria-hidden="true">CP</span>
-        <span class="brand-name">Formasi CPNS 2026</span>
+        <span class="brand-name">Formasi CASN 2026</span>
       </a>
 
-      <nav class="nav" aria-label="Navigasi utama">
-        <a href="#pencarian">Cari Formasi</a>
-        <a href="#ringkasan-toefl">Ringkasan TOEFL</a>
-        <a href="#ringkasan-kesehatan">Kesehatan (STR)</a>
-        <a href="#hasil">Daftar Formasi</a>
+      <nav class="tab-nav" role="tablist" aria-label="Kategori tampilan">
+        <button type="button" class="tab-btn active" role="tab" id="tab-formasi" data-tab="formasi" aria-selected="true" aria-controls="panel-formasi">
+          Cari Formasi
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-toefl" data-tab="toefl" aria-selected="false" aria-controls="panel-toefl">
+          Syarat TOEFL <span class="tab-count" id="tabCntToefl">229</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-kesehatan" data-tab="kesehatan" aria-selected="false" aria-controls="panel-kesehatan">
+          Kesehatan STR <span class="tab-count" id="tabCntStr">189</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-instansi" data-tab="instansi" aria-selected="false" aria-controls="panel-instansi">
+          Instansi <span class="tab-count" id="tabCntInstansi">16</span>
+        </button>
       </nav>
 
       <div class="topbar-actions">
@@ -38,7 +46,7 @@
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
-        <button type="button" class="btn btn-icon mobile-menu-btn" id="btnMobileMenu" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileNav">
+        <button type="button" class="btn btn-icon mobile-menu-btn" id="btnMobileMenu" aria-label="Buka menu tab" aria-expanded="false" aria-controls="mobileNav">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
@@ -46,51 +54,55 @@
 
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="wrap mobile-nav-inner">
-        <a href="#pencarian">Cari Formasi</a>
-        <a href="#ringkasan-toefl">Ringkasan TOEFL</a>
-        <a href="#ringkasan-kesehatan">Kesehatan (STR)</a>
-        <a href="#hasil">Daftar Formasi</a>
+        <button type="button" class="mobile-tab-btn active" data-tab="formasi">Cari Formasi</button>
+        <button type="button" class="mobile-tab-btn" data-tab="toefl">Syarat TOEFL</button>
+        <button type="button" class="mobile-tab-btn" data-tab="kesehatan">Kesehatan STR</button>
+        <button type="button" class="mobile-tab-btn" data-tab="instansi">Daftar Instansi</button>
       </div>
     </div>
   </header>
 
-  <main id="atas">
-    <section class="hero" id="pencarian">
+  <main id="mainContent">
+    <section class="page-head">
       <div class="wrap">
         <div class="hero-head">
           <div>
             <h1>Formasi CASN 2026</h1>
-            <p class="hero-sub">Data resmi dari portal SSCASN BKN mencakup formasi CPNS dan PPPK lengkap dengan filter syarat TOEFL, tenaga kesehatan wajib STR, instansi, dan jurusan.</p>
+            <p class="hero-sub">Data resmi portal SSCASN BKN mencakup CPNS dan PPPK. Pilih tab di atas untuk fokus ke pencarian formasi, syarat TOEFL, tenaga kesehatan STR, atau daftar instansi.</p>
           </div>
-          <div class="hero-meta" id="heroMeta">
+          <div class="hero-meta">
             <span class="meta-line">Diperbarui <strong id="metaUpdated">-</strong></span>
-            <a class="meta-link" href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">Portal resmi SSCASN</a>
+            <a class="meta-link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">Portal resmi SSCASN BKN</a>
           </div>
         </div>
 
         <div class="stats-strip" aria-label="Ringkasan data formasi">
-          <div class="stat-item">
+          <button type="button" class="stat-item stat-btn" data-jump-tab="formasi">
             <span class="stat-val" id="statFormasi">-</span>
             <span class="stat-label">Formasi jabatan</span>
-          </div>
+          </button>
           <div class="stat-item">
             <span class="stat-val" id="statKebutuhan">-</span>
             <span class="stat-label">Total kebutuhan</span>
           </div>
-          <div class="stat-item">
+          <button type="button" class="stat-item stat-btn" data-jump-tab="instansi">
             <span class="stat-val" id="statInstansi">-</span>
             <span class="stat-label">Instansi</span>
-          </div>
-          <div class="stat-item stat-item-accent">
+          </button>
+          <button type="button" class="stat-item stat-btn stat-item-accent" data-jump-tab="toefl">
             <span class="stat-val" id="statToefl">-</span>
-            <span class="stat-label">Formasi wajib TOEFL</span>
-          </div>
-          <div class="stat-item stat-item-mint">
+            <span class="stat-label">Wajib TOEFL</span>
+          </button>
+          <button type="button" class="stat-item stat-btn stat-item-mint" data-jump-tab="kesehatan">
             <span class="stat-val" id="statStr">-</span>
             <span class="stat-label">Nakes wajib STR</span>
-          </div>
+          </button>
         </div>
+      </div>
+    </section>
 
+    <section class="tab-panel" id="panel-formasi" role="tabpanel" aria-labelledby="tab-formasi">
+      <div class="wrap">
         <form class="search-panel" id="filterForm" novalidate>
           <div class="toefl-bar" role="group" aria-label="Filter kriteria TOEFL">
             <button type="button" class="seg-btn active" data-toefl="all" aria-pressed="true">
@@ -114,7 +126,7 @@
             <div class="field">
               <label for="fPengadaan">Jenis pengadaan</label>
               <select id="fPengadaan" name="pengadaan">
-                <option value="">Semua pengadaan (CPNS &amp; PPPK)</option>
+                <option value="">Semua pengadaan</option>
               </select>
             </div>
 
@@ -180,85 +192,123 @@
             <button type="button" class="btn btn-secondary" id="btnReset">Reset filter</button>
           </div>
         </form>
-      </div>
-    </section>
 
-    <section class="instansi-section" aria-label="Pilih instansi">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Instansi tersedia</h2>
-          <div class="rail-controls">
-            <button type="button" class="btn btn-icon-sm" id="railPrev" aria-label="Geser daftar instansi ke kiri">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button type="button" class="btn btn-icon-sm" id="railNext" aria-label="Geser daftar instansi ke kanan">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+        <div class="results-block" id="hasil">
+          <div class="results-head">
+            <div>
+              <h2>Daftar formasi</h2>
+              <p class="results-meta" id="resultsMeta">Memuat data formasi...</p>
+            </div>
           </div>
+
+          <div class="state-box" id="stateLoading" role="status">
+            <p class="state-title">Memuat 8.415 data formasi resmi SSCASN BKN</p>
+            <p class="state-desc">Menyiapkan indeks instansi, jurusan, persyaratan TOEFL, dan tenaga kesehatan wajib STR.</p>
+          </div>
+
+          <div class="state-box state-error" id="stateError" role="alert" hidden>
+            <p class="state-title">Data formasi gagal dimuat</p>
+            <p class="state-desc">Pastikan file <code>data/formasi.js</code> berada di folder yang sama dengan <code>index.html</code>, lalu muat ulang halaman.</p>
+            <button type="button" class="btn btn-primary" id="btnReload">Muat ulang halaman</button>
+          </div>
+
+          <div class="state-box" id="stateEmpty" hidden>
+            <p class="state-title">Tidak ada formasi yang cocok dengan filter saat ini</p>
+            <p class="state-desc">Coba kurangi kata kunci atau ubah pilihan instansi, jurusan, dan kriteria TOEFL.</p>
+            <button type="button" class="btn btn-primary" id="btnEmptyReset">Reset semua filter</button>
+          </div>
+
+          <div class="cards-grid" id="cardsGrid"></div>
+          <nav class="pagination" id="pagination" aria-label="Navigasi halaman" hidden></nav>
         </div>
-        <div class="instansi-rail" id="instansiRail"></div>
       </div>
     </section>
 
-    <section class="toefl-summary" id="ringkasan-toefl" aria-labelledby="headingToefl">
+    <section class="tab-panel" id="panel-toefl" role="tabpanel" aria-labelledby="tab-toefl" hidden>
       <div class="wrap">
         <div class="summary-card">
           <div class="summary-head">
             <div>
-              <h2 id="headingToefl">4 instansi dengan kriteria TOEFL</h2>
-              <p class="summary-desc">Klik salah satu instansi di bawah untuk langsung menyaring daftar formasi TOEFL yang dibuka.</p>
+              <h2>4 instansi dengan kriteria TOEFL</h2>
+              <p class="summary-desc">Total 229 formasi (2.993 kuota) di jalur CPNS. Klik salah satu instansi untuk membuka daftar formasi TOEFL instansi tersebut.</p>
             </div>
-            <button type="button" class="btn btn-primary" id="btnShowAllToefl">Tampilkan 229 formasi TOEFL</button>
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" id="btnShowAllToefl">Buka 229 formasi TOEFL</button>
+              <a class="btn btn-secondary" href="sscasn_bkn/sscasn_bkn_toefl.csv" download>Unduh CSV TOEFL</a>
+            </div>
           </div>
           <div class="toefl-bars" id="toeflBars"></div>
         </div>
+
+        <div class="summary-card summary-card-gap">
+          <h2>Perbandingan jenis sertifikat TOEFL yang diterima</h2>
+          <p class="summary-desc">Ringkasan langsung dari teks persyaratan administrasi portal SSCASN BKN. Tidak wajib iBT; TOEFL ITP diterima di mayoritas instansi.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Instansi</th>
+                  <th>Jenis sertifikat diterima</th>
+                  <th>Skor minimal &amp; catatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kemendukbangga / BKKBN</strong></td>
+                  <td>TOEFL ITP, TOEFL Prediction, IELTS</td>
+                  <td>TOEFL min. 450 atau IELTS min. 5.0 (maks. 2 tahun terakhir). Dikecualikan untuk kebutuhan khusus Putra/Putri Papua.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kementerian Kelautan dan Perikanan</strong></td>
+                  <td>TOEFL ITP, IELTS</td>
+                  <td>ITP min. 500 / IELTS 5,5 (Analis Kerja Sama) dan ITP min. 550 / IELTS 6 (Penerjemah), maks. 2 tahun sejak terbit.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kementerian Luar Negeri</strong></td>
+                  <td>TOEFL ITP, PBT, Prediction, EPT, iBT, CBT, TOEIC, IELTS, tes bahasa asing lain</td>
+                  <td>Skor minimal tidak ditulis di portal BKN. Periksa PDF pengumuman resmi Kemlu sesuai jabatan yang dilamar.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kejaksaan Republik Indonesia</strong></td>
+                  <td>TOEFL iBT, PBT (Prediction), CBT, IELTS, TOEIC</td>
+                  <td>Sertifikat asli masih berlaku, dari lembaga resmi, dan ditandatangani pejabat berwenang. Cek PDF resmi untuk ketentuan skor.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="toefl-summary" id="ringkasan-kesehatan" aria-labelledby="headingKesehatan">
+    <section class="tab-panel" id="panel-kesehatan" role="tabpanel" aria-labelledby="tab-kesehatan" hidden>
       <div class="wrap">
         <div class="summary-card">
           <div class="summary-head">
             <div>
-              <h2 id="headingKesehatan">7 instansi dengan formasi tenaga kesehatan (wajib STR)</h2>
-              <p class="summary-desc">Kementerian Kesehatan belum tayang di portal BKN. Klik salah satu instansi di bawah untuk langsung menyaring 189 formasi nakes wajib STR yang sudah tersedia.</p>
+              <h2>7 instansi dengan formasi tenaga kesehatan (wajib STR)</h2>
+              <p class="summary-desc">Kementerian Kesehatan dan PPPK Nakes belum tayang di portal BKN saat ini. Namun sudah ada 189 formasi nakes wajib STR (511 kuota) di 7 instansi CPNS berikut.</p>
             </div>
-            <button type="button" class="btn btn-primary" id="btnShowAllStr">Tampilkan 189 formasi STR</button>
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" id="btnShowAllStr">Buka 189 formasi STR</button>
+              <a class="btn btn-secondary" href="sscasn_bkn/sscasn_bkn_kesehatan_str.csv" download>Unduh CSV Kesehatan STR</a>
+            </div>
           </div>
           <div class="toefl-bars" id="strBars"></div>
         </div>
       </div>
     </section>
 
-    <section class="results-section" id="hasil" aria-labelledby="headingHasil">
+    <section class="tab-panel" id="panel-instansi" role="tabpanel" aria-labelledby="tab-instansi" hidden>
       <div class="wrap">
-        <div class="results-head">
-          <div>
-            <h2 id="headingHasil">Daftar formasi</h2>
-            <p class="results-meta" id="resultsMeta">Memuat data formasi...</p>
+        <div class="summary-card">
+          <div class="summary-head">
+            <div>
+              <h2>Seluruh instansi tersedia (16 instansi)</h2>
+              <p class="summary-desc">Klik instansi mana saja untuk langsung menyaring daftar formasi pada tab Cari Formasi.</p>
+            </div>
           </div>
+          <div class="instansi-grid" id="instansiGrid"></div>
         </div>
-
-        <div class="state-box" id="stateLoading" role="status">
-          <p class="state-title">Memuat 8.415 data formasi resmi SSCASN BKN</p>
-          <p class="state-desc">Menyiapkan indeks instansi, jurusan, persyaratan TOEFL, dan tenaga kesehatan wajib STR.</p>
-        </div>
-
-        <div class="state-box state-error" id="stateError" role="alert" hidden>
-          <p class="state-title">Data formasi gagal dimuat</p>
-          <p class="state-desc">Pastikan file <code>data/formasi.js</code> berada di folder yang sama dengan <code>index.html</code>, lalu muat ulang halaman.</p>
-          <button type="button" class="btn btn-primary" id="btnReload">Muat ulang halaman</button>
-        </div>
-
-        <div class="state-box" id="stateEmpty" hidden>
-          <p class="state-title">Tidak ada formasi yang cocok dengan filter saat ini</p>
-          <p class="state-desc" id="emptyReason">Coba kurangi kata kunci atau ubah pilihan instansi, jurusan, dan kriteria TOEFL.</p>
-          <button type="button" class="btn btn-primary" id="btnEmptyReset">Reset semua filter</button>
-        </div>
-
-        <div class="cards-grid" id="cardsGrid"></div>
-
-        <nav class="pagination" id="pagination" aria-label="Navigasi halaman" hidden></nav>
       </div>
     </section>
   </main>
@@ -270,10 +320,9 @@
         <p class="footer-note">Data bersumber langsung dari API publik portal SSCASN BKN (<code>api-rekrutmen.bkn.go.id/portal/api/spf</code>). Selalu verifikasi pengumuman final di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</p>
       </div>
       <div class="footer-links">
-        <a href="sscasn_bkn/sscasn_bkn_toefl.csv" download>Unduh CSV TOEFL (229)</a>
-        <a href="sscasn_bkn/sscasn_bkn_kesehatan_str.csv" download>Unduh CSV Kesehatan STR (189)</a>
-        <a href="sscasn_bkn/sscasn_bkn_all.csv" download>Unduh CSV Semua BKN (8.415)</a>
-        <a href="sscasn_bkn/laporan_formasi_kesehatan.md" target="_blank">Laporan Kesehatan</a>
+        <a href="sscasn_bkn/sscasn_bkn_toefl.csv" download>CSV TOEFL (229)</a>
+        <a href="sscasn_bkn/sscasn_bkn_kesehatan_str.csv" download>CSV Kesehatan STR (189)</a>
+        <a href="sscasn_bkn/sscasn_bkn_all.csv" download>CSV Semua BKN (8.415)</a>
       </div>
     </div>
   </footer>
@@ -286,7 +335,6 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>

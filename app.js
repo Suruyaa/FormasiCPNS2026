@@ -102,6 +102,37 @@
     btn.setAttribute('aria-label', isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
   }
 
+  const TABS = ['formasi', 'toefl', 'kesehatan', 'instansi'];
+  let activeTab = 'formasi';
+
+  function switchTab(tabName, updateHash = true) {
+    if (!TABS.includes(tabName)) tabName = 'formasi';
+    activeTab = tabName;
+
+    TABS.forEach((t) => {
+      const panel = el('panel-' + t);
+      if (panel) panel.hidden = t !== tabName;
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      const isCurrent = btn.dataset.tab === tabName;
+      btn.classList.toggle('active', isCurrent);
+      if (btn.getAttribute('role') === 'tab') {
+        btn.setAttribute('aria-selected', String(isCurrent));
+      }
+    });
+
+    const mobileNav = el('mobileNav');
+    if (mobileNav && !mobileNav.hidden) {
+      mobileNav.hidden = true;
+      el('btnMobileMenu').setAttribute('aria-expanded', 'false');
+    }
+
+    if (updateHash && window.location.hash !== '#' + tabName) {
+      history.replaceState(null, '', '#' + tabName);
+    }
+  }
+
   function initMobileMenu() {
     const btn = el('btnMobileMenu');
     const nav = el('mobileNav');
@@ -109,12 +140,6 @@
       const open = nav.hidden;
       nav.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
-    });
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
-      });
     });
   }
 
@@ -141,6 +166,7 @@
       const pengadaan = raw.pengadaan ? raw.pengadaan[row[15]] : 'CPNS';
       const isStr = row[16] === 1;
       const bknId = row[17] || '';
+      const rekSlug = row[18] || '';
 
       return {
         idx,
@@ -151,6 +177,7 @@
         pengadaan,
         isStr,
         bknId,
+        hasDirectSource: Boolean(rekSlug),
         kebutuhan,
         usia,
         gajiMin,
@@ -162,7 +189,7 @@
         persyaratan,
         hasToefl,
         toeflMin,
-        url: 'https://sscasn.bkn.go.id/daftar-formasi/',
+        url: rekSlug ? 'https://rekrutmencpns.id/formasi/' + rekSlug : 'https://sscasn.bkn.go.id/daftar-formasi/',
         searchBlob: (jabatan + ' ' + instansi + ' ' + lokasi + ' ' + kode + ' ' + pengadaan).toLowerCase(),
         jurusanBlob: jurusan.join(' | ').toLowerCase()
       };
@@ -222,43 +249,54 @@
     el('statToefl').textContent = FMT_ID.format(m.totalToefl);
     el('statStr').textContent = FMT_ID.format(m.totalStr || 0);
 
+    el('tabCntToefl').textContent = FMT_ID.format(m.totalToefl);
+    el('tabCntStr').textContent = FMT_ID.format(m.totalStr || 0);
+    el('tabCntInstansi').textContent = FMT_ID.format(m.totalInstansi);
+
     el('cntAll').textContent = FMT_ID.format(m.totalFormasi);
     el('cntToefl').textContent = FMT_ID.format(m.totalToefl);
     el('cntNoToefl').textContent = FMT_ID.format(m.totalFormasi - m.totalToefl);
   }
 
-  function renderInstansiRail() {
+  function renderInstansiGrid() {
     const counts = new Map();
     records.forEach((r) => {
-      const cur = counts.get(r.instansi) || { total: 0, toefl: 0 };
+      const cur = counts.get(r.instansi) || { total: 0, kuota: 0, toefl: 0, str: 0 };
       cur.total += 1;
+      cur.kuota += r.kebutuhan;
       if (r.hasToefl) cur.toefl += 1;
+      if (r.isStr) cur.str += 1;
       counts.set(r.instansi, cur);
     });
 
     const sorted = [...counts.entries()].sort((a, b) => b[1].toefl - a[1].toefl || b[1].total - a[1].total);
-    const rail = el('instansiRail');
-    rail.innerHTML = sorted.map(([name, c]) => {
+    const grid = el('instansiGrid');
+    grid.innerHTML = sorted.map(([name, c]) => {
       const active = state.instansi === name ? ' active' : '';
-      const toeflPart = c.toefl > 0 ? ' · <span class="ins-meta-toefl">' + c.toefl + ' TOEFL</span>' : '';
+      const extras = [];
+      if (c.toefl > 0) extras.push('<span class="ins-meta-toefl">' + c.toefl + ' TOEFL</span>');
+      if (c.str > 0) extras.push('<span>' + c.str + ' STR</span>');
+      const extraLine = extras.length ? '<span class="ins-meta">' + extras.join(' · ') + '</span>' : '';
       return (
         '<button type="button" class="ins-card' + active + '" data-instansi="' + escapeHtml(name) + '">' +
           '<span class="ins-abbr">' + escapeHtml(abbrInstansi(name)) + '</span>' +
           '<span class="ins-info">' +
             '<span class="ins-name" title="' + escapeHtml(name) + '">' + escapeHtml(shortInstansi(name)) + '</span>' +
-            '<span class="ins-meta">' + FMT_ID.format(c.total) + ' formasi' + toeflPart + '</span>' +
+            '<span class="ins-meta">' + FMT_ID.format(c.total) + ' formasi · ' + FMT_ID.format(c.kuota) + ' kuota</span>' +
+            extraLine +
           '</span>' +
         '</button>'
       );
     }).join('');
 
-    rail.querySelectorAll('.ins-card').forEach((btn) => {
+    grid.querySelectorAll('.ins-card').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const picked = btn.dataset.instansi;
-        state.instansi = state.instansi === picked ? '' : picked;
-        el('fInstansi').value = state.instansi;
+        state.instansi = btn.dataset.instansi;
         state.page = 1;
+        syncFormControls();
         applyFilters();
+        switchTab('formasi');
+        el('hasil').scrollIntoView({ behavior: 'smooth' });
       });
     });
   }
@@ -309,6 +347,7 @@
         state.page = 1;
         syncFormControls();
         applyFilters();
+        switchTab('formasi');
         el('hasil').scrollIntoView({ behavior: 'smooth' });
       });
     });
@@ -355,6 +394,7 @@
         state.page = 1;
         syncFormControls();
         applyFilters();
+        switchTab('formasi');
         el('hasil').scrollIntoView({ behavior: 'smooth' });
       });
     });
@@ -447,7 +487,7 @@
       return 0;
     });
 
-    renderInstansiRail();
+    renderInstansiGrid();
     renderActiveChips();
     renderResults();
   }
@@ -595,6 +635,10 @@
       );
     }).join('');
 
+    const sourceBtn = rec.hasDirectSource
+      ? '<a class="btn btn-secondary" href="' + escapeHtml(rec.url) + '" target="_blank" rel="noopener">Buka sumber formasi ini</a>'
+      : '<a class="btn btn-secondary" href="' + escapeHtml(rec.url) + '" target="_blank" rel="noopener">Buka portal SSCASN</a>';
+
     el('modalBody').innerHTML =
       '<h2 class="modal-title" id="modalTitle">' + escapeHtml(rec.jabatan) + '</h2>' +
       '<p class="modal-inst">' + escapeHtml(rec.instansi) + '</p>' +
@@ -623,7 +667,7 @@
       '</div>' +
       '<div class="modal-actions">' +
         '<a class="btn btn-primary" href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">Daftar di SSCASN</a>' +
-        '<a class="btn btn-secondary" href="' + escapeHtml(rec.url) + '" target="_blank" rel="noopener">Buka halaman sumber</a>' +
+        sourceBtn +
       '</div>';
 
     el('modalBody').querySelectorAll('button[data-pick-jurusan]').forEach((btn) => {
@@ -741,6 +785,7 @@
       state.page = 1;
       syncFormControls();
       applyFilters();
+      switchTab('formasi');
       el('hasil').scrollIntoView({ behavior: 'smooth' });
     });
 
@@ -752,14 +797,30 @@
       state.page = 1;
       syncFormControls();
       applyFilters();
+      switchTab('formasi');
       el('hasil').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
+    });
+
+    el('brandHome').addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab('formasi');
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (TABS.includes(h)) switchTab(h, false);
     });
 
     el('btnExportCsv').addEventListener('click', exportFilteredCsv);
     el('btnReload').addEventListener('click', () => window.location.reload());
-
-    el('railPrev').addEventListener('click', () => el('instansiRail').scrollBy({ left: -320, behavior: 'smooth' }));
-    el('railNext').addEventListener('click', () => el('instansiRail').scrollBy({ left: 320, behavior: 'smooth' }));
 
     el('btnCloseModal').addEventListener('click', closeDetailModal);
     el('detailModal').addEventListener('click', (e) => {
@@ -791,6 +852,15 @@
     renderStrSummary();
     bindEvents();
     applyFilters();
+
+    const initialHash = window.location.hash.replace('#', '');
+    switchTab(TABS.includes(initialHash) ? initialHash : 'formasi', false);
+
+    const detailId = new URLSearchParams(window.location.search).get('id');
+    if (detailId) {
+      const targetRec = records.find((r) => r.bknId === detailId);
+      if (targetRec) openDetailModal(targetRec, null);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', boot);
