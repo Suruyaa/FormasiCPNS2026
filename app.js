@@ -166,6 +166,7 @@
       const pengadaan = raw.pengadaan ? raw.pengadaan[row[15]] : 'CPNS';
       const isStr = row[16] === 1;
       const bknId = row[17] || '';
+      const rekSlug = row[18] || '';
 
       return {
         idx,
@@ -176,6 +177,7 @@
         pengadaan,
         isStr,
         bknId,
+        hasDirectSource: Boolean(rekSlug),
         kebutuhan,
         usia,
         gajiMin,
@@ -187,7 +189,7 @@
         persyaratan,
         hasToefl,
         toeflMin,
-        url: 'https://sscasn.bkn.go.id/daftar-formasi/',
+        url: rekSlug ? 'https://rekrutmencpns.id/formasi/' + rekSlug : 'https://sscasn.bkn.go.id/daftar-formasi/',
         searchBlob: (jabatan + ' ' + instansi + ' ' + lokasi + ' ' + kode + ' ' + pengadaan).toLowerCase(),
         jurusanBlob: jurusan.join(' | ').toLowerCase()
       };
@@ -633,7 +635,9 @@
       );
     }).join('');
 
-    const sourceBtn = '<a class="btn btn-secondary" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">Cek di Daftar Formasi SSCASN</a>';
+    const sourceBtn = rec.hasDirectSource
+      ? '<a class="btn btn-secondary" href="' + escapeHtml(rec.url) + '" target="_blank" rel="noopener">Buka detail formasi ini</a>'
+      : '<a class="btn btn-secondary" href="' + escapeHtml(rec.url) + '" target="_blank" rel="noopener">Cek di Daftar Formasi SSCASN</a>';
 
     el('modalBody').innerHTML =
       '<h2 class="modal-title" id="modalTitle">' + escapeHtml(rec.jabatan) + '</h2>' +
