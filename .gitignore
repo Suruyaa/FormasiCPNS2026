@@ -1,0 +1,5 @@
+sscasn_bkn/sscasn_bkn_raw.json
+sscasn_bkn/sscasn_bkn_toefl.json
+sscasn_bkn/sscasn_bkn_kesehatan_str.json
+__pycache__/
+*.pyc

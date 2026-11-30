@@ -1,0 +1,36 @@
+name: Auto Sync Formasi SSCASN BKN
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and rebuild BKN dataset
+        run: python scripts/sync_bkn.py
+
+      - name: Commit and push if data changed
+        run: |
+          if [ -n "$(git status --porcelain data/formasi.js data/last_sync.json sscasn_bkn/*.csv)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/formasi.js data/last_sync.json sscasn_bkn/*.csv
+            git commit -m "chore: auto-sync data SSCASN BKN ($(TZ=Asia/Jakarta date +'%d/%m/%Y %H:%M WIB'))"
+            git push
+          else
+            echo "Tidak ada perubahan data, skip commit."
+          fi

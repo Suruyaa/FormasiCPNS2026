@@ -16,6 +16,7 @@
     'Kementerian Keuangan': 'KMK',
     'Kementerian Koperasi': 'KOP',
     'Kementerian Luar Negeri': 'KLN',
+    'Kementerian Pertanian': 'KMT',
     'Kementerian Sosial': 'KMS',
     'Kepolisian Negara': 'POLRI',
     'Mahkamah Agung RI': 'MA'
@@ -316,6 +317,8 @@
     el('tabCntToefl').textContent = FMT_ID.format(m.totalToefl);
     el('tabCntStr').textContent = FMT_ID.format(m.totalStr || 0);
     el('tabCntInstansi').textContent = FMT_ID.format(m.totalInstansi);
+    el('btnShowAllToefl').textContent = 'Lihat ' + FMT_ID.format(m.totalToefl) + ' formasi TOEFL';
+    el('btnShowAllStr').textContent = 'Lihat ' + FMT_ID.format(m.totalStr || 0) + ' formasi STR';
 
     el('cntAll').textContent = FMT_ID.format(m.totalFormasi);
     el('cntToefl').textContent = FMT_ID.format(m.totalToefl);

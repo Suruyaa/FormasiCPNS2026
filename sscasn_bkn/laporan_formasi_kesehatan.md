@@ -1,7 +1,7 @@
 # Laporan Formasi Tenaga Kesehatan (Wajib STR) CPNS 2026
 
 - **Sumber**: API Resmi SSCASN BKN (`https://api-rekrutmen.bkn.go.id/portal/api/spf`) per 30/11/2026
-- **Total Formasi Wajib STR**: **189 formasi** (**511 kuota**) di **7 instansi**
+- **Total Formasi Wajib STR**: **196 formasi** (**519 kuota**) di **8 instansi**
 - **Catatan**: Kementerian Kesehatan (Kemenkes) dan PPPK Tenaga Kesehatan belum tayang di portal SSCASN BKN per 30/11/2026.
 
 ## Ringkasan per Instansi
@@ -11,10 +11,11 @@
 | 1 | **Kejaksaan Republik Indonesia** | 21 | 280 | Ya (21 formasi) |
 | 2 | **Kepolisian Negara** | 153 | 197 | Tidak |
 | 3 | **Kementerian Kehutanan** | 5 | 16 | Tidak |
-| 4 | **Kementerian Koperasi** | 5 | 7 | Tidak |
-| 5 | **Mahkamah Agung RI** | 1 | 5 | Tidak |
-| 6 | **Kementerian Luar Negeri** | 3 | 4 | Ya (3 formasi) |
-| 7 | **Kementerian Kelautan dan Perikanan** | 1 | 2 | Tidak |
+| 4 | **Kementerian Pertanian** | 7 | 8 | Tidak |
+| 5 | **Kementerian Koperasi** | 5 | 7 | Tidak |
+| 6 | **Mahkamah Agung RI** | 1 | 5 | Tidak |
+| 7 | **Kementerian Luar Negeri** | 3 | 4 | Ya (3 formasi) |
+| 8 | **Kementerian Kelautan dan Perikanan** | 1 | 2 | Tidak |
 
 ## Rincian Jabatan per Instansi
 
@@ -52,6 +53,14 @@
 - **Asisten Apoteker Terampil**: 1 formasi (3 kuota)
 - **Terapis Gigi dan Mulut Terampil**: 1 formasi (3 kuota)
 - **Bidan Terampil**: 1 formasi (2 kuota)
+
+### Kementerian Pertanian (7 formasi, 8 kuota)
+- **Apoteker Ahli Pertama**: 2 formasi (3 kuota)
+- **Dokter Ahli Pertama - Dokter (Umum)**: 1 formasi (1 kuota)
+- **Dokter Gigi Ahli Pertama - Dokter Gigi (Umum)**: 1 formasi (1 kuota)
+- **Perekam Medis Terampil**: 1 formasi (1 kuota)
+- **Pranata Laboratorium Kesehatan Terampil**: 1 formasi (1 kuota)
+- **Terapis Gigi dan Mulut Terampil**: 1 formasi (1 kuota)
 
 ### Kementerian Koperasi (5 formasi, 7 kuota)
 - **Dokter Ahli Pertama**: 1 formasi (2 kuota)

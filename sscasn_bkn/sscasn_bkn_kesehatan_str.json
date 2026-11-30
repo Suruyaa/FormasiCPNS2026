@@ -1847,8 +1847,8 @@
         "lokasi_formasi_id": null
       },
       {
-        "id": "ddb2d36c-e980-11f1-bd99-005056b4a4bf",
-        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "id": "ddb7b056-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
         "mandatory": 1,
         "jenis_formasi_id": null,
         "jenis_formasi_nama": null,
@@ -1856,8 +1856,8 @@
         "lokasi_formasi_id": null
       },
       {
-        "id": "ddb7b056-e980-11f1-bd99-005056b4a4bf",
-        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "id": "ddb2d36c-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
         "mandatory": 1,
         "jenis_formasi_id": null,
         "jenis_formasi_nama": null,
@@ -1908,15 +1908,6 @@
         "lokasi_formasi_id": null
       },
       {
-        "id": "ddb2d36c-e980-11f1-bd99-005056b4a4bf",
-        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
-        "mandatory": 1,
-        "jenis_formasi_id": null,
-        "jenis_formasi_nama": null,
-        "jabatan_id": null,
-        "lokasi_formasi_id": null
-      },
-      {
         "id": "ddb7b056-e980-11f1-bd99-005056b4a4bf",
         "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
         "mandatory": 1,
@@ -1926,8 +1917,318 @@
         "lokasi_formasi_id": null
       },
       {
+        "id": "ddb2d36c-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
         "id": "f819c59d-bc5e-440d-af7a-7d8f7b16805a",
         "nama": "Hasil pindai Daftar Riwayat Hidup (DRH) terakhir sesuai dengan format yang telah disediakan, diketik menggunakan komputer dan ditandatangani. Format DRH dapat diunduh melalui laman e-CASN Kementerian Luar Negeri",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "01773e57-c8e6-4eb0-804a-52da4f82588b",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Kementerian Pertanian",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JF0000508-1",
+    "nama_jabatan": "Dokter Ahli Pertama - Dokter (Umum)",
+    "group_pendidikan": "Profesi",
+    "nama_pendidikan": "PROFESI DOKTER",
+    "lokasi_formasi": "Kementerian Pertanian | SEKRETARIAT JENDERAL | BIRO UMUM DAN PENGADAAN",
+    "is_disabilitas": null,
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melaksanakan pemeriksaan kesehatan umum terhadap pegawai atau pengguna layanan kesehatan. Menegakkan diagnosis, memberikan pengobatan dan tindakan medis sesuai kompetensi, serta merujuk pasien apabila diperlukan. Melakukan upaya promotif dan preventif melalui edukasi, konsultasi, dan pemantauan kesehatan. Mendokumentasikan pelayanan medis serta menyusun laporan kegiatan pelayanan kesehatan.",
+    "penghasilan_min": 2785700,
+    "penghasilan_max": 7380850,
+    "is_butuh_str": "1",
+    "persyaratan": [
+      {
+        "id": "dde06d05-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "dde0fc58-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "790e9944-9f7e-4c68-aab6-46fd3f6d4930",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Kementerian Pertanian",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JF0006104",
+    "nama_jabatan": "Apoteker Ahli Pertama",
+    "group_pendidikan": "Profesi",
+    "nama_pendidikan": "PROFESI APOTEKER",
+    "lokasi_formasi": "Kementerian Pertanian | DIREKTORAT JENDERAL PETERNAKAN DAN KESEHATAN HEWAN | BALAI BESAR VETERINER FARMA PUSVETMA",
+    "is_disabilitas": null,
+    "jumlah": 2,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melaksanakan pengelolaan sediaan farmasi dan perbekalan kesehatan mulai dari perencanaan kebutuhan, penerimaan, penyimpanan, hingga distribusi. Melakukan pemeriksaan mutu, keamanan, dan kesesuaian penggunaan obat serta memberikan pelayanan informasi obat. Melaksanakan pemantauan penggunaan obat dan pencatatan persediaan farmasi. Menyusun laporan pelayanan kefarmasian dan pengelolaan sediaan farmasi.",
+    "penghasilan_min": 2785700,
+    "penghasilan_max": 7380850,
+    "is_butuh_str": "1",
+    "persyaratan": [
+      {
+        "id": "dde06d05-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "dde0fc58-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "835834c8-da2d-4468-961e-fad8ee9c0b26",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Kementerian Pertanian",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JF0000808-36",
+    "nama_jabatan": "Dokter Gigi Ahli Pertama - Dokter Gigi (Umum)",
+    "group_pendidikan": "Profesi",
+    "nama_pendidikan": "PROFESI DOKTER GIGI",
+    "lokasi_formasi": "Kementerian Pertanian | SEKRETARIAT JENDERAL | BIRO UMUM DAN PENGADAAN",
+    "is_disabilitas": null,
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melaksanakan pemeriksaan kesehatan gigi dan mulut serta menentukan diagnosis masalah kesehatan gigi pasien. Memberikan tindakan perawatan gigi dasar, pengobatan, dan tindakan preventif sesuai kompetensi. Memberikan edukasi mengenai kebersihan dan pemeliharaan kesehatan gigi dan mulut. Mencatat hasil pemeriksaan dan tindakan serta menyusun laporan pelayanan kesehatan gigi.",
+    "penghasilan_min": 2785700,
+    "penghasilan_max": 7380850,
+    "is_butuh_str": "1",
+    "persyaratan": [
+      {
+        "id": "dde06d05-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "dde0fc58-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "a0787637-8d2e-45fd-a517-7545e2e68e5b",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Kementerian Pertanian",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JF0009208",
+    "nama_jabatan": "Perekam Medis Terampil",
+    "group_pendidikan": "Diploma III/Sarjana Muda",
+    "nama_pendidikan": "D-III REKAM MEDIK | D-III REKAM MEDIK DAN INFORMASI KESEHATAN",
+    "lokasi_formasi": "Kementerian Pertanian | SEKRETARIAT JENDERAL | BIRO UMUM DAN PENGADAAN",
+    "is_disabilitas": null,
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melakukan registrasi pasien dan pencatatan data identitas serta kunjungan pelayanan kesehatan. Mengolah, mengode, menyimpan, dan memelihara berkas rekam medis sesuai standar dan ketentuan kerahasiaan. Menyediakan data rekam medis untuk kebutuhan pelayanan, pelaporan, dan evaluasi dengan memperhatikan hak akses. Melakukan verifikasi kelengkapan dokumen serta menyusun rekapitulasi dan laporan pengelolaan rekam medis.",
+    "penghasilan_min": 2485900,
+    "penghasilan_max": 5996300,
+    "is_butuh_str": "1",
+    "persyaratan": [
+      {
+        "id": "dde06d05-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "dde0fc58-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "ce1be307-bf10-4e73-8210-61aa39078ebd",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Kementerian Pertanian",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JF0000811",
+    "nama_jabatan": "Terapis Gigi dan Mulut Terampil",
+    "group_pendidikan": "Diploma III/Sarjana Muda",
+    "nama_pendidikan": "D-III TERAPIS GIGI DAN MULUT | D-III KESEHATAN GIGI | D-III KEPERAWATAN GIGI",
+    "lokasi_formasi": "Kementerian Pertanian | SEKRETARIAT JENDERAL | BIRO UMUM DAN PENGADAAN",
+    "is_disabilitas": null,
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melaksanakan pelayanan kesehatan gigi dan mulut dasar sesuai kompetensi dan kewenangan. Membantu tindakan promotif dan preventif, termasuk edukasi kebersihan gigi, pemeriksaan sederhana, dan pencegahan penyakit gigi dan mulut. Menyiapkan alat serta bahan pelayanan dan menjaga sterilisasi serta kebersihan lingkungan kerja. Mencatat tindakan pelayanan dan menyusun laporan kegiatan kesehatan gigi dan mulut.",
+    "penghasilan_min": 2485900,
+    "penghasilan_max": 5996300,
+    "is_butuh_str": "1",
+    "persyaratan": [
+      {
+        "id": "dde06d05-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "dde0fc58-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "d5c1d13e-4acd-4b7f-8aa4-682657006848",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Kementerian Pertanian",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JF0011106",
+    "nama_jabatan": "Pranata Laboratorium Kesehatan Terampil",
+    "group_pendidikan": "Diploma III/Sarjana Muda",
+    "nama_pendidikan": "D-III ANALIS KESEHATAN | D-III TEKNOLOGI LABORATORIUM MEDIS",
+    "lokasi_formasi": "Kementerian Pertanian | SEKRETARIAT JENDERAL | BIRO UMUM DAN PENGADAAN",
+    "is_disabilitas": null,
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Menyiapkan alat, bahan, reagen, dan spesimen untuk pemeriksaan laboratorium kesehatan. Melaksanakan kegiatan teknis pemeriksaan atau pengujian sesuai prosedur operasional dan kewenangan. Melakukan pemeliharaan alat, pengendalian mutu internal, serta penerapan keselamatan dan kesehatan kerja laboratorium. Mencatat hasil kegiatan, mengelola limbah sesuai ketentuan, dan menyusun laporan laboratorium.",
+    "penghasilan_min": 2485900,
+    "penghasilan_max": 5996300,
+    "is_butuh_str": "1",
+    "persyaratan": [
+      {
+        "id": "dde06d05-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "dde0fc58-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      }
+    ]
+  },
+  {
+    "id": "fa6372d0-6258-43f6-aca2-1407342c2e67",
+    "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+    "instansi": "Kementerian Pertanian",
+    "jenis_pengadaan": "CPNS",
+    "jenis_formasi": "UMUM",
+    "periode": 1,
+    "jabatan_kode": "JF0006104",
+    "nama_jabatan": "Apoteker Ahli Pertama",
+    "group_pendidikan": "Profesi",
+    "nama_pendidikan": "PROFESI APOTEKER",
+    "lokasi_formasi": "Kementerian Pertanian | SEKRETARIAT JENDERAL | BIRO UMUM DAN PENGADAAN",
+    "is_disabilitas": null,
+    "jumlah": 1,
+    "usia_min": 18,
+    "usia_max": 35,
+    "jobdesc": "Melaksanakan pengelolaan sediaan farmasi dan perbekalan kesehatan mulai dari perencanaan kebutuhan, penerimaan, penyimpanan, hingga distribusi. Melakukan pemeriksaan mutu, keamanan, dan kesesuaian penggunaan obat serta memberikan pelayanan informasi obat. Melaksanakan pemantauan penggunaan obat dan pencatatan persediaan farmasi. Menyusun laporan pelayanan kefarmasian dan pengelolaan sediaan farmasi.",
+    "penghasilan_min": 2785700,
+    "penghasilan_max": 7380850,
+    "is_butuh_str": "1",
+    "persyaratan": [
+      {
+        "id": "dde06d05-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "mandatory": 1,
+        "jenis_formasi_id": null,
+        "jenis_formasi_nama": null,
+        "jabatan_id": null,
+        "lokasi_formasi_id": null
+      },
+      {
+        "id": "dde0fc58-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
         "mandatory": 1,
         "jenis_formasi_id": null,
         "jenis_formasi_nama": null,
@@ -9848,8 +10149,8 @@
         "lokasi_formasi_id": null
       },
       {
-        "id": "de74b038-e980-11f1-bd99-005056b4a4bf",
-        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "id": "de7385fd-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
         "mandatory": 1,
         "jenis_formasi_id": null,
         "jenis_formasi_nama": null,
@@ -9857,8 +10158,8 @@
         "lokasi_formasi_id": null
       },
       {
-        "id": "de7385fd-e980-11f1-bd99-005056b4a4bf",
-        "nama": "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
+        "id": "de74b038-e980-11f1-bd99-005056b4a4bf",
+        "nama": "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
         "mandatory": 1,
         "jenis_formasi_id": null,
         "jenis_formasi_nama": null,
