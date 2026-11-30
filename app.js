@@ -318,9 +318,9 @@
     const maxKuota = list.length ? list[0][1].kuota : 1;
 
     const ruleSummary = {
-      'Kejaksaan Republik Indonesia': 'Sertifikat asli TOEFL iBT, PBT (Prediction), CBT, IELTS, atau TOEIC yang masih berlaku dari lembaga resmi.',
+      'Kejaksaan Republik Indonesia': 'S-1/D-IV/S-2/Profesi: TOEFL PBT (Prediction) min. 450 / iBT 45 / IELTS 5.0 / TOEIC 440. D-III: PBT min. 400 / iBT 32 / IELTS 4.5 / TOEIC 350.',
       'Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional': 'TOEFL ITP/Prediction min. 450 atau IELTS min. 5.0 (2 tahun terakhir). Dikecualikan untuk kebutuhan khusus Putra/Putri Papua.',
-      'Kementerian Luar Negeri': 'Scan asli TOEFL PBT/Prediction/ITP/EPT/iBT/CBT, TOEIC, IELTS, dan/atau tes kemampuan bahasa asing lainnya.',
+      'Kementerian Luar Negeri': 'Diplomat Umum min. 550, Diplomat Bahasa Asing min. 525, Diplomat Papua min. 500, JF Lainnya & Pelaksana min. 475 (PBT/Prediction/ITP/EPT; setara iBT/IELTS/TOEIC).',
       'Kementerian Kelautan dan Perikanan': 'TOEFL ITP min. 500 / IELTS 5,5 (Analis Kerja Sama) dan TOEFL ITP min. 550 / IELTS 6 (Penerjemah), maks. 2 tahun.'
     };
 
