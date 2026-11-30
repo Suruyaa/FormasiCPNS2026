@@ -981,11 +981,7 @@
     });
   }
 
-  function boot() {
-    initTheme();
-    initMobileMenu();
-    initParallax();
-
+  function initApp() {
     if (!window.FORMASI_DATA || !Array.isArray(window.FORMASI_DATA.items)) {
       el('stateLoading').hidden = true;
       el('stateError').hidden = false;
@@ -1012,6 +1008,28 @@
       const targetRec = records.find((r) => r.bknId === detailId);
       if (targetRec) openDetailModal(targetRec, null);
     }
+  }
+
+  function boot() {
+    initTheme();
+    initMobileMenu();
+    initParallax();
+
+    if (window.FORMASI_DATA && Array.isArray(window.FORMASI_DATA.items)) {
+      initApp();
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'data/formasi.js?v=' + Date.now();
+    script.onload = initApp;
+    script.onerror = () => {
+      el('stateLoading').hidden = true;
+      el('stateError').hidden = false;
+      el('resultsMeta').textContent = 'Data tidak tersedia';
+      el('btnReload').addEventListener('click', () => window.location.reload());
+    };
+    document.head.appendChild(script);
   }
 
   document.addEventListener('DOMContentLoaded', boot);
