@@ -422,8 +422,7 @@
       '<strong>Syarat TOEFL:</strong> ' + FMT_ID.format(m.totalToefl) + ' formasi (' + FMT_ID.format(m.totalKebutuhanToefl) + ' kuota) mensyaratkan sertifikat TOEFL — cek tab Syarat TOEFL untuk skor minimal tiap instansi.',
       '<strong>Formasi Kesehatan:</strong> Tersedia ' + FMT_ID.format(m.totalStr || 0) + ' formasi tenaga medis &amp; kesehatan termasuk Kementerian Kesehatan (9.922 formasi, tanpa syarat TOEFL administrasi).',
       '<strong>Portal Resmi:</strong> Pendaftaran CASN 2026 hanya melalui <strong>sscasn.bkn.go.id</strong> — waspada pungli, calo, dan tautan pendaftaran palsu.',
-      '<strong>Tips Persiapan:</strong> Pastikan akreditasi kampus/prodi, masa berlaku sertifikat TOEFL (maks. 2 tahun), dan format dokumen sesuai pengumuman instansi.',
-      '<strong>Sinkronisasi Otomatis:</strong> Data direktori diperbarui otomatis setiap hari langsung dari API publik SSCASN BKN.'
+      '<strong>Tips Persiapan:</strong> Pastikan akreditasi kampus/prodi, masa berlaku sertifikat TOEFL (maks. 2 tahun), dan format dokumen sesuai pengumuman instansi.'
     ];
 
     const groupHtml = '<span class="news-ticker-group">' +
