@@ -57,6 +57,26 @@
     return name.split(/\s+/).slice(0, 3).map((w) => w[0]).join('').toUpperCase();
   }
 
+  function instansiLogoPath(name) {
+    if (!name) return '';
+    const slug = String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (slug === 'kementerian-sosial') return 'assets/logos/kementerian-sosial.svg';
+    return 'assets/logos/' + slug + '.webp';
+  }
+
+  function instansiLogoHtml(name, cls) {
+    const src = instansiLogoPath(name);
+    const abbr = escapeHtml(abbrInstansi(name));
+    const alt = escapeHtml(shortInstansi(name));
+    return (
+      '<span class="ins-logo-wrap ' + (cls || '') + '">' +
+        '<img class="ins-logo" src="' + src + '" alt="' + alt + '" loading="lazy" decoding="async" ' +
+          'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-flex\';" />' +
+        '<span class="ins-logo-fallback" style="display:none">' + abbr + '</span>' +
+      '</span>'
+    );
+  }
+
   function formatGaji(min, max) {
     if (!min && !max) return 'Tidak tercantum';
     const toJt = (n) => (n / 1_000_000).toFixed(2).replace('.', ',') + ' jt';
@@ -414,7 +434,7 @@
       const extraLine = extras.length ? '<span class="ins-meta">' + extras.join(' · ') + '</span>' : '';
       return (
         '<button type="button" class="ins-card' + active + '" data-instansi="' + escapeHtml(name) + '">' +
-          '<span class="ins-abbr">' + escapeHtml(abbrInstansi(name)) + '</span>' +
+          instansiLogoHtml(name, 'ins-logo-md') +
           '<span class="ins-info">' +
             '<span class="ins-name" title="' + escapeHtml(name) + '">' + escapeHtml(shortInstansi(name)) + '</span>' +
             '<span class="ins-meta">' + FMT_ID.format(c.total) + ' formasi · ' + FMT_ID.format(c.kuota) + ' kuota</span>' +
@@ -720,10 +740,13 @@
       return (
         '<article class="card">' +
           '<div class="card-top">' +
-            '<div>' +
-              '<h3 class="card-title">' + escapeHtml(r.jabatan) + '</h3>' +
-              '<p class="card-inst">' + escapeHtml(shortInstansi(r.instansi)) + '</p>' +
-              '<p class="card-loc">' + escapeHtml(r.lokasi) + '</p>' +
+            '<div class="card-head-main">' +
+              instansiLogoHtml(r.instansi, 'ins-logo-sm') +
+              '<div class="card-head-text">' +
+                '<h3 class="card-title">' + escapeHtml(r.jabatan) + '</h3>' +
+                '<p class="card-inst">' + escapeHtml(shortInstansi(r.instansi)) + '</p>' +
+                '<p class="card-loc">' + escapeHtml(r.lokasi) + '</p>' +
+              '</div>' +
             '</div>' +
             '<div class="card-quota">' +
               '<strong>' + FMT_ID.format(r.kebutuhan) + '</strong>' +
