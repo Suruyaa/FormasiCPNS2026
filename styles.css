@@ -508,11 +508,6 @@ html[data-theme="dark"] .news-ticker-badge {
   animation: tickerScroll 48s linear infinite;
 }
 
-.news-ticker:hover .news-ticker-track,
-.news-ticker:focus-within .news-ticker-track {
-  animation-play-state: paused;
-}
-
 .news-ticker-group {
   display: inline-flex;
   align-items: center;
