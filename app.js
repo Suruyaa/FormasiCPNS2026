@@ -35,7 +35,6 @@
     jenis: '',
     toeflMode: 'all',
     toeflMin: '',
-    strOnly: '',
     sort: 'kuota_desc',
     viewMode: 'card',
     page: 1
@@ -104,7 +103,7 @@
     btn.setAttribute('aria-label', isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
   }
 
-  const TABS = ['formasi', 'toefl', 'kesehatan', 'instansi'];
+  const TABS = ['formasi', 'toefl', 'instansi'];
   let activeTab = 'formasi';
 
   function switchTab(tabName, updateHash = true) {
@@ -295,7 +294,11 @@
       const pengadaan = raw.pengadaan ? raw.pengadaan[row[15]] : 'CPNS';
       const isStr = row[16] === 1;
       const bknId = row[17] || '';
-      const rekSlug = row[18] || '';
+      const slugify = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const fallbackSlug = bknId
+        ? [slugify(jabatan), slugify(instansi), bknId.replace(/-/g, '').slice(0, 12).toLowerCase()].filter(Boolean).join('-')
+        : '';
+      const rekSlug = row[18] || fallbackSlug;
 
       return {
         idx,
@@ -376,13 +379,10 @@
     animateNumber(el('statKebutuhan'), m.totalKebutuhan);
     animateNumber(el('statInstansi'), m.totalInstansi);
     animateNumber(el('statToefl'), m.totalToefl);
-    animateNumber(el('statStr'), m.totalStr || 0);
 
     el('tabCntToefl').textContent = FMT_ID.format(m.totalToefl);
-    el('tabCntStr').textContent = FMT_ID.format(m.totalStr || 0);
     el('tabCntInstansi').textContent = FMT_ID.format(m.totalInstansi);
     el('btnShowAllToefl').textContent = 'Lihat ' + FMT_ID.format(m.totalToefl) + ' formasi TOEFL';
-    el('btnShowAllStr').textContent = 'Lihat ' + FMT_ID.format(m.totalStr || 0) + ' formasi STR';
 
     el('cntAll').textContent = FMT_ID.format(m.totalFormasi);
     el('cntToefl').textContent = FMT_ID.format(m.totalToefl);
@@ -392,11 +392,10 @@
   function renderInstansiGrid() {
     const counts = new Map();
     records.forEach((r) => {
-      const cur = counts.get(r.instansi) || { total: 0, kuota: 0, toefl: 0, str: 0 };
+      const cur = counts.get(r.instansi) || { total: 0, kuota: 0, toefl: 0 };
       cur.total += 1;
       cur.kuota += r.kebutuhan;
       if (r.hasToefl) cur.toefl += 1;
-      if (r.isStr) cur.str += 1;
       counts.set(r.instansi, cur);
     });
 
@@ -406,7 +405,6 @@
       const active = state.instansi === name ? ' active' : '';
       const extras = [];
       if (c.toefl > 0) extras.push('<span class="ins-meta-toefl">' + c.toefl + ' TOEFL</span>');
-      if (c.str > 0) extras.push('<span class="ins-meta-str">' + c.str + ' STR</span>');
       const extraLine = extras.length ? '<span class="ins-meta">' + extras.join(' · ') + '</span>' : '';
       return (
         '<button type="button" class="ins-card' + active + '" data-instansi="' + escapeHtml(name) + '">' +
@@ -474,54 +472,6 @@
         state.instansi = btn.dataset.instansi;
         state.toeflMode = 'yes';
         state.toeflMin = '';
-        state.strOnly = '';
-        state.page = 1;
-        syncFormControls();
-        applyFilters();
-        switchTab('formasi');
-        el('hasil').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  }
-
-  function renderStrSummary() {
-    const byInst = new Map();
-    records.forEach((r) => {
-      if (!r.isStr) return;
-      const cur = byInst.get(r.instansi) || { formasi: 0, kuota: 0, toefl: 0, jabs: new Set() };
-      cur.formasi += 1;
-      cur.kuota += r.kebutuhan;
-      if (r.hasToefl) cur.toefl += 1;
-      cur.jabs.add(r.jabatan);
-      byInst.set(r.instansi, cur);
-    });
-
-    const list = [...byInst.entries()].sort((a, b) => b[1].kuota - a[1].kuota);
-    const maxKuota = list.length ? list[0][1].kuota : 1;
-
-    el('strBars').innerHTML = list.map(([name, info]) => {
-      const pct = Math.max(4, Math.round((info.kuota / maxKuota) * 100));
-      const sampleJabs = [...info.jabs].sort().slice(0, 4).join(', ');
-      const more = info.jabs.size > 4 ? ', +' + (info.jabs.size - 4) + ' jabatan lain' : '';
-      const toeflTag = info.toefl > 0 ? ' (juga wajib TOEFL)' : '';
-      return (
-        '<button type="button" class="toefl-row" data-str-instansi="' + escapeHtml(name) + '">' +
-          '<div class="toefl-row-top">' +
-            '<span class="toefl-row-name">' + escapeHtml(shortInstansi(name)) + '</span>' +
-            '<span class="toefl-row-num">' + info.formasi + ' formasi (' + FMT_ID.format(info.kuota) + ' kuota)</span>' +
-          '</div>' +
-          '<div class="bar-track" aria-hidden="true"><div class="bar-fill bar-fill-str" style="width:' + pct + '%"></div></div>' +
-          '<p class="toefl-row-rule">' + escapeHtml(sampleJabs + more + toeflTag) + '</p>' +
-        '</button>'
-      );
-    }).join('');
-
-    el('strBars').querySelectorAll('.toefl-row').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.instansi = btn.dataset.strInstansi;
-        state.strOnly = 'yes';
-        state.toeflMode = 'all';
-        state.toeflMin = '';
         state.page = 1;
         syncFormControls();
         applyFilters();
@@ -539,7 +489,6 @@
     el('fJenjang').value = state.jenjang;
     el('fJenis').value = state.jenis;
     el('fToeflMin').value = state.toeflMin;
-    el('fStr').value = state.strOnly;
     el('fSort').value = state.sort;
 
     document.querySelectorAll('.seg-btn').forEach((btn) => {
@@ -548,7 +497,7 @@
       btn.setAttribute('aria-pressed', String(isActive));
     });
 
-    const advCount = [state.pengadaan, state.jurusan, state.jenjang, state.jenis, state.toeflMin, state.strOnly].filter(Boolean).length;
+    const advCount = [state.pengadaan, state.jurusan, state.jenjang, state.jenis, state.toeflMin].filter(Boolean).length;
     const badge = el('advBadge');
     badge.textContent = String(advCount);
     badge.hidden = advCount === 0;
@@ -559,7 +508,6 @@
     if (state.toeflMode === 'yes') chips.push({ key: 'toeflMode', label: 'Wajib TOEFL' });
     if (state.toeflMode === 'no') chips.push({ key: 'toeflMode', label: 'Tanpa TOEFL' });
     if (state.pengadaan) chips.push({ key: 'pengadaan', label: state.pengadaan });
-    if (state.strOnly === 'yes') chips.push({ key: 'strOnly', label: 'Wajib STR (Nakes)' });
     if (state.q) chips.push({ key: 'q', label: 'Kata kunci: ' + state.q });
     if (state.instansi) chips.push({ key: 'instansi', label: shortInstansi(state.instansi) });
     if (state.jurusan) chips.push({ key: 'jurusan', label: 'Jurusan: ' + state.jurusan });
@@ -609,7 +557,6 @@
         if (r.toeflMin !== Number(state.toeflMin)) return false;
       }
       if (state.pengadaan && r.pengadaan !== state.pengadaan) return false;
-      if (state.strOnly === 'yes' && !r.isStr) return false;
       if (state.instansi && r.instansi !== state.instansi) return false;
       if (state.jenjang && !r.jenjang.includes(state.jenjang)) return false;
       if (state.jenis && r.jenis !== state.jenis) return false;
@@ -667,13 +614,12 @@
     if (isTable) {
       el('tableBody').innerHTML = slice.map((r) => {
         const toeflTag = r.hasToefl ? '<span class="tag tag-toefl">' + escapeHtml(toeflBadgeLabel(r)) + '</span> ' : '';
-        const strTag = r.isStr ? '<span class="tag tag-str">Wajib STR</span> ' : '';
         return (
           '<tr>' +
             '<td><div class="tbl-jab">' + escapeHtml(r.jabatan) + '</div><div class="tbl-loc">' + escapeHtml(r.lokasi) + '</div></td>' +
             '<td>' + escapeHtml(shortInstansi(r.instansi)) + '</td>' +
             '<td class="tbl-num">' + FMT_ID.format(r.kebutuhan) + '</td>' +
-            '<td><span class="tag tag-pengadaan">' + escapeHtml(r.pengadaan) + '</span> ' + toeflTag + strTag + '<span class="tag">' + escapeHtml(r.jenis) + '</span></td>' +
+            '<td><span class="tag tag-pengadaan">' + escapeHtml(r.pengadaan) + '</span> ' + toeflTag + '<span class="tag">' + escapeHtml(r.jenis) + '</span></td>' +
             '<td class="tbl-gaji">' + escapeHtml(formatGaji(r.gajiMin, r.gajiMax)) + '</td>' +
             '<td><button type="button" class="btn btn-secondary btn-sm" data-open-detail="' + r.idx + '">Rincian</button></td>' +
           '</tr>'
@@ -695,7 +641,6 @@
       const toeflTag = r.hasToefl
         ? '<span class="tag tag-toefl">' + escapeHtml(toeflBadgeLabel(r)) + '</span>'
         : '';
-      const strTag = r.isStr ? '<span class="tag tag-str">Wajib STR</span>' : '';
       const jjTags = r.jenjang.map((j) => '<span class="tag">' + escapeHtml(j) + '</span>').join('');
       const jurShown = r.jurusan.slice(0, 4).map((j) => '<span class="jur-pill">' + escapeHtml(j) + '</span>').join('');
       const jurExtra = r.jurusan.length > 4
@@ -718,7 +663,6 @@
           '<div class="card-tags">' +
             '<span class="tag tag-pengadaan">' + escapeHtml(r.pengadaan) + '</span>' +
             toeflTag +
-            strTag +
             '<span class="tag">' + escapeHtml(r.jenis) + '</span>' +
             jjTags +
           '</div>' +
@@ -793,8 +737,7 @@
       '<span class="tag tag-pengadaan">' + escapeHtml(rec.pengadaan) + '</span>',
       '<span class="tag">' + escapeHtml(rec.jenis) + '</span>',
       rec.kode ? '<button type="button" class="modal-copy-kode" id="btnCopyKode" data-kode="' + escapeHtml(rec.kode) + '" title="Salin kode jabatan">Kode: ' + escapeHtml(rec.kode) + '</button>' : '',
-      rec.hasToefl ? '<span class="tag tag-toefl">' + escapeHtml(toeflBadgeLabel(rec)) + '</span>' : '',
-      rec.isStr ? '<span class="tag tag-str">Wajib STR</span>' : ''
+      rec.hasToefl ? '<span class="tag tag-toefl">' + escapeHtml(toeflBadgeLabel(rec)) + '</span>' : ''
     ].join('');
     el('modalTags').innerHTML = tags;
 
@@ -926,7 +869,6 @@
     state.jenis = '';
     state.toeflMode = 'all';
     state.toeflMin = '';
-    state.strOnly = '';
     state.sort = 'kuota_desc';
     state.page = 1;
     syncFormControls();
@@ -950,7 +892,6 @@
     el('fInstansi').addEventListener('change', (e) => { state.instansi = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
     el('fJenjang').addEventListener('change', (e) => { state.jenjang = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
     el('fJenis').addEventListener('change', (e) => { state.jenis = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
-    el('fStr').addEventListener('change', (e) => { state.strOnly = e.target.value; state.page = 1; syncFormControls(); applyFilters(); });
 
     const setView = (mode) => {
       state.viewMode = mode;
@@ -995,19 +936,6 @@
       state.instansi = '';
       state.toeflMode = 'yes';
       state.toeflMin = '';
-      state.strOnly = '';
-      state.page = 1;
-      syncFormControls();
-      applyFilters();
-      switchTab('formasi');
-      el('hasil').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    el('btnShowAllStr').addEventListener('click', () => {
-      state.instansi = '';
-      state.toeflMode = 'all';
-      state.toeflMin = '';
-      state.strOnly = 'yes';
       state.page = 1;
       syncFormControls();
       applyFilters();
@@ -1076,7 +1004,6 @@
     renderMetaAndStats();
     populateSelects();
     renderToeflSummary();
-    renderStrSummary();
     bindEvents();
     applyFilters();
 

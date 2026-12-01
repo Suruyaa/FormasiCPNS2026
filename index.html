@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formasi CASN 2026 (Resmi SSCASN BKN): CPNS, PPPK, TOEFL &amp; Nakes STR</title>
-  <meta name="description" content="Pencarian 9.255 formasi resmi SSCASN BKN 2026 (CPNS dan PPPK) dari 16 instansi lengkap dengan filter syarat TOEFL, Nakes wajib STR, jurusan, jenjang, dan rincian persyaratan administrasi." />
+  <title>Formasi CASN 2026 (Resmi SSCASN BKN): CPNS, PPPK &amp; Syarat TOEFL</title>
+  <meta name="description" content="Pencarian formasi resmi SSCASN BKN 2026 (CPNS dan PPPK) lengkap dengan filter instansi, syarat TOEFL, jurusan, jenjang, dan rincian persyaratan administrasi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,13 +28,10 @@
           Cari Formasi
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-toefl" data-tab="toefl" aria-selected="false" aria-controls="panel-toefl">
-          Syarat TOEFL <span class="tab-count" id="tabCntToefl">60</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" id="tab-kesehatan" data-tab="kesehatan" aria-selected="false" aria-controls="panel-kesehatan">
-          Kesehatan STR <span class="tab-count" id="tabCntStr">196</span>
+          Syarat TOEFL <span class="tab-count" id="tabCntToefl">233</span>
         </button>
         <button type="button" class="tab-btn" role="tab" id="tab-instansi" data-tab="instansi" aria-selected="false" aria-controls="panel-instansi">
-          Instansi <span class="tab-count" id="tabCntInstansi">16</span>
+          Instansi <span class="tab-count" id="tabCntInstansi">22</span>
         </button>
       </nav>
 
@@ -57,7 +54,6 @@
       <div class="wrap mobile-nav-inner">
         <button type="button" class="mobile-tab-btn active" data-tab="formasi">Cari Formasi</button>
         <button type="button" class="mobile-tab-btn" data-tab="toefl">Syarat TOEFL</button>
-        <button type="button" class="mobile-tab-btn" data-tab="kesehatan">Kesehatan STR</button>
         <button type="button" class="mobile-tab-btn" data-tab="instansi">Daftar Instansi</button>
       </div>
     </div>
@@ -88,7 +84,7 @@
       <div class="wrap masthead-inner" id="mastheadInner">
         <div class="masthead-copy">
           <h1>Direktori Formasi CASN 2026</h1>
-          <p class="masthead-sub">Data resmi portal SSCASN BKN untuk seleksi CPNS dan PPPK. Saring berdasarkan instansi, jurusan, skor minimal TOEFL, serta tenaga kesehatan wajib STR.</p>
+          <p class="masthead-sub">Data resmi portal SSCASN BKN untuk seleksi CPNS dan PPPK. Saring berdasarkan instansi, jurusan, jenjang pendidikan, dan skor minimal TOEFL.</p>
           <div class="ledger-bar" aria-label="Ringkasan data formasi">
             <span class="ledger-item"><strong id="statFormasi">-</strong> formasi</span>
             <span class="ledger-sep" aria-hidden="true">/</span>
@@ -96,7 +92,6 @@
             <span class="ledger-sep" aria-hidden="true">/</span>
             <button type="button" class="ledger-link" data-jump-tab="instansi"><strong id="statInstansi">-</strong> instansi</button>
             <button type="button" class="ledger-pill ledger-pill-toefl" data-jump-tab="toefl"><strong id="statToefl">-</strong> wajib TOEFL</button>
-            <button type="button" class="ledger-pill ledger-pill-str" data-jump-tab="kesehatan"><strong id="statStr">-</strong> nakes STR</button>
           </div>
         </div>
 
@@ -184,14 +179,7 @@
                   <option value="500">Minimal 500 (KKP / Diplomat Papua)</option>
                   <option value="525">Minimal 525 (Diplomat Bahasa Asing)</option>
                   <option value="550">Minimal 550 (Diplomat Umum / Penerjemah)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="fStr">Tenaga kesehatan (STR)</label>
-                <select id="fStr" name="str">
-                  <option value="">Semua formasi</option>
-                  <option value="yes">Hanya wajib STR (Nakes)</option>
+                  <option value="600">Minimal 600 (Dosen Lektor Kemenag)</option>
                 </select>
               </div>
 
@@ -227,8 +215,8 @@
         </div>
 
         <div class="state-box" id="stateLoading" role="status">
-          <p class="state-title">Memuat 9.255 data formasi resmi SSCASN BKN</p>
-          <p class="state-desc">Menyiapkan indeks instansi, jurusan, persyaratan TOEFL, dan tenaga kesehatan wajib STR.</p>
+          <p class="state-title">Memuat data formasi resmi SSCASN BKN</p>
+          <p class="state-desc">Menyiapkan indeks instansi, jurusan, dan persyaratan TOEFL.</p>
         </div>
 
         <div class="state-box state-error" id="stateError" role="alert" hidden>
@@ -321,30 +309,12 @@
       </div>
     </section>
 
-    <section class="tab-panel" id="panel-kesehatan" role="tabpanel" aria-labelledby="tab-kesehatan" hidden>
-      <div class="wrap">
-        <div class="summary-card">
-          <div class="summary-head">
-            <div>
-              <h2>8 instansi dengan formasi tenaga kesehatan (wajib STR)</h2>
-              <p class="summary-desc">Kementerian Kesehatan dan PPPK Nakes belum tayang di portal BKN saat ini. Sudah tersedia 196 formasi nakes wajib STR (519 kuota) di 8 instansi CPNS berikut, termasuk tambahan dari Kementerian Pertanian.</p>
-            </div>
-            <div class="summary-actions">
-              <button type="button" class="btn btn-primary" id="btnShowAllStr">Lihat 196 formasi STR</button>
-              <a class="btn btn-secondary" href="sscasn_bkn/sscasn_bkn_kesehatan_str.csv" download>Unduh CSV Kesehatan STR</a>
-            </div>
-          </div>
-          <div class="toefl-bars" id="strBars"></div>
-        </div>
-      </div>
-    </section>
-
     <section class="tab-panel" id="panel-instansi" role="tabpanel" aria-labelledby="tab-instansi" hidden>
       <div class="wrap">
         <div class="summary-card">
           <div class="summary-head">
             <div>
-              <h2>16 instansi tersedia di portal BKN</h2>
+              <h2>Daftar instansi tersedia di portal BKN</h2>
               <p class="summary-desc">Pilih instansi mana saja untuk langsung menyaring daftar formasi pada tab Cari Formasi.</p>
             </div>
           </div>
@@ -361,9 +331,8 @@
         <p class="footer-note">Data bersumber langsung dari API publik portal SSCASN BKN (<code>api-rekrutmen.bkn.go.id/portal/api/spf</code>) serta pengumuman resmi instansi TA 2026. Verifikasi pendaftaran final di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</p>
       </div>
       <div class="footer-links">
-        <a href="sscasn_bkn/sscasn_bkn_toefl.csv" download>CSV TOEFL (60)</a>
-        <a href="sscasn_bkn/sscasn_bkn_kesehatan_str.csv" download>CSV Kesehatan STR (196)</a>
-        <a href="sscasn_bkn/sscasn_bkn_all.csv" download>CSV Semua BKN (9.255)</a>
+        <a href="sscasn_bkn/sscasn_bkn_toefl.csv" download>CSV TOEFL</a>
+        <a href="sscasn_bkn/sscasn_bkn_all.csv" download>CSV Semua BKN</a>
       </div>
     </div>
   </footer>

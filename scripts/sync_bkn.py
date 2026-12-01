@@ -36,11 +36,24 @@ def fetch_bkn():
     return obj['data']
 
 
+def make_rekrutmencpns_slug(jabatan, instansi, bkn_id):
+    if not bkn_id:
+        return ''
+    def slugify(v):
+        return re.sub(r'[^a-z0-9]+', '-', (v or '').lower()).strip('-')
+    id12 = bkn_id.replace('-', '')[:12].lower()
+    parts = [p for p in (slugify(jabatan), slugify(instansi), id12) if p]
+    return '-'.join(parts)
+
+
 def extract_toefl_min(r, syr_texts):
     txt = ' '.join(syr_texts)
     m = re.search(r'(?:minimal|paling rendah)\s+(\d{3})', txt, re.I)
     if m:
         return int(m.group(1))
+    m_itp = re.search(r'toefl\s*(?:itp|pbt|prediction)?\s*(?:minimal|min\.?|paling rendah)?\s*(\d{3})', txt, re.I)
+    if m_itp:
+        return int(m_itp.group(1))
 
     ins = r.get('instansi') or ''
     jab = (r.get('nama_jabatan') or '').lower()
@@ -178,7 +191,7 @@ def build_js_payload(data, updated_str):
         g_min = int(r.get('penghasilan_min') or 0)
         g_max = int(r.get('penghasilan_max') or 0)
         bkn_id = r.get('id') or ''
-        rek_slug = old_slugs.get(bkn_id, '')
+        rek_slug = make_rekrutmencpns_slug(r.get('nama_jabatan') or '', r.get('instansi') or '', bkn_id) or old_slugs.get(bkn_id, '')
 
         items.append([
             ins_id, jab_id, r.get('jabatan_kode') or '', jen_id, int(r.get('jumlah') or 0),
