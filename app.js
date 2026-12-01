@@ -413,6 +413,25 @@
     el('cntNoToefl').textContent = FMT_ID.format(m.totalFormasi - m.totalToefl);
   }
 
+  function renderNewsTicker() {
+    const track = el('newsTickerTrack');
+    if (!track || !data || !data.meta) return;
+    const m = data.meta;
+    const items = [
+      '<strong>Update SSCASN BKN:</strong> ' + FMT_ID.format(m.totalFormasi) + ' formasi &amp; ' + FMT_ID.format(m.totalKebutuhan) + ' kuota dari ' + FMT_ID.format(m.totalInstansi) + ' instansi telah tayang.',
+      '<strong>Syarat TOEFL:</strong> ' + FMT_ID.format(m.totalToefl) + ' formasi (' + FMT_ID.format(m.totalKebutuhanToefl) + ' kuota) mensyaratkan sertifikat TOEFL — cek tab Syarat TOEFL untuk skor minimal tiap instansi.',
+      '<strong>Formasi Kesehatan:</strong> Tersedia ' + FMT_ID.format(m.totalStr || 0) + ' formasi tenaga medis &amp; kesehatan termasuk Kementerian Kesehatan (9.922 formasi, tanpa syarat TOEFL administrasi).',
+      '<strong>Portal Resmi:</strong> Pendaftaran CASN 2026 hanya melalui <strong>sscasn.bkn.go.id</strong> — waspada pungli, calo, dan tautan pendaftaran palsu.',
+      '<strong>Tips Persiapan:</strong> Pastikan akreditasi kampus/prodi, masa berlaku sertifikat TOEFL (maks. 2 tahun), dan format dokumen sesuai pengumuman instansi.',
+      '<strong>Sinkronisasi Otomatis:</strong> Data direktori diperbarui otomatis setiap hari langsung dari API publik SSCASN BKN.'
+    ];
+
+    const groupHtml = '<span class="news-ticker-group">' +
+      items.map((html) => '<span class="news-ticker-item">' + html + '</span><span class="news-ticker-sep" aria-hidden="true">&#9670;</span>').join('') +
+      '</span>';
+    track.innerHTML = groupHtml + groupHtml;
+  }
+
   function renderInstansiGrid() {
     const counts = new Map();
     records.forEach((r) => {
@@ -1112,6 +1131,7 @@
     records = hydrateRecords(data);
 
     renderMetaAndStats();
+    renderNewsTicker();
     populateSelects();
     renderToeflSummary();
     renderStrSummary();
