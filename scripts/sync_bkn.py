@@ -1,4 +1,5 @@
 import urllib.request
+import urllib.parse
 import gzip
 import hashlib
 import json
@@ -14,12 +15,13 @@ DATA_DIR = os.path.join(ROOT, 'data')
 os.makedirs(BKN_DIR, exist_ok=True)
 os.makedirs(DATA_DIR, exist_ok=True)
 
-API_URL = 'https://api-rekrutmen.bkn.go.id/portal/api/spf'
+EVENT_API_URL = 'https://api-rekrutmen.bkn.go.id/portal/api/event'
+SPF_API_BASE = 'https://api-rekrutmen.bkn.go.id/portal/api/spf'
 WIB = timezone(timedelta(hours=7))
 
 
-def fetch_bkn():
-    req = urllib.request.Request(API_URL, headers={
+def _fetch_json(url):
+    req = urllib.request.Request(url, headers={
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
         'Accept': 'application/json, text/plain, */*',
         'Origin': 'https://sscasn.bkn.go.id',
@@ -32,8 +34,29 @@ def fetch_bkn():
             raw = gzip.decompress(raw)
     obj = json.loads(raw.decode('utf-8'))
     if obj.get('error') or not isinstance(obj.get('data'), list):
-        raise RuntimeError('Unexpected API response from BKN')
+        raise RuntimeError(f'Unexpected API response from BKN: {url}')
     return obj['data']
+
+
+def fetch_bkn():
+    events = _fetch_json(EVENT_API_URL)
+    combined = []
+    seen_ids = set()
+    for ev in events:
+        eid = (ev or {}).get('event_id')
+        if not eid:
+            continue
+        rows = _fetch_json(f'{SPF_API_BASE}/{urllib.parse.quote(str(eid), safe="")}')
+        for r in rows:
+            rid = r.get('id')
+            if rid and rid in seen_ids:
+                continue
+            if rid:
+                seen_ids.add(rid)
+            combined.append(r)
+    if not combined:
+        raise RuntimeError('No formasi returned from BKN event endpoints')
+    return combined
 
 
 def make_rekrutmencpns_slug(jabatan, instansi, bkn_id):
