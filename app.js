@@ -410,7 +410,6 @@
 
     el('cntAll').textContent = FMT_ID.format(m.totalFormasi);
     el('cntToefl').textContent = FMT_ID.format(m.totalToefl);
-    el('cntNoToefl').textContent = FMT_ID.format(m.totalFormasi - m.totalToefl);
   }
 
   function renderNewsTicker() {
@@ -610,7 +609,6 @@
   function renderActiveChips() {
     const chips = [];
     if (state.toeflMode === 'yes') chips.push({ key: 'toeflMode', label: 'Wajib TOEFL' });
-    if (state.toeflMode === 'no') chips.push({ key: 'toeflMode', label: 'Tanpa TOEFL' });
     if (state.pengadaan) chips.push({ key: 'pengadaan', label: state.pengadaan });
     if (state.strOnly === 'yes') chips.push({ key: 'strOnly', label: 'Tenaga Kesehatan' });
     if (state.q) chips.push({ key: 'q', label: 'Kata kunci: ' + state.q });
@@ -656,7 +654,6 @@
 
     filtered = records.filter((r) => {
       if (state.toeflMode === 'yes' && !r.hasToefl) return false;
-      if (state.toeflMode === 'no' && r.hasToefl) return false;
       if (state.toeflMin !== '') {
         if (!r.hasToefl) return false;
         if (r.toeflMin !== Number(state.toeflMin)) return false;
